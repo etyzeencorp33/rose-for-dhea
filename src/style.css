@@ -74,6 +74,27 @@ body.render #stage { transform: none !important; }
   color: #fbeef2; opacity: 0; text-shadow: 0 0 22px rgba(255, 79, 134, 0.35);
 }
 
+/* ---------- dedication ---------- */
+.dedication {
+  position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  opacity: 0; pointer-events: none; transition: opacity 1.4s ease; z-index: 12;
+  text-align: center; padding: 0 40px;
+}
+body.exploring .dedication { opacity: 1; pointer-events: auto; transition-delay: 1s; }
+.dedication-name {
+  font-family: "Cormorant Garamond", serif; font-style: italic; font-weight: 500;
+  font-size: clamp(30px, 9vw, 64px); line-height: 1.12; letter-spacing: 3px;
+  color: #fff;
+  text-shadow: 0 0 30px rgba(255, 79, 134, 0.5), 0 0 70px rgba(255, 79, 134, 0.25);
+  margin-bottom: 16px;
+}
+.dedication-sub {
+  font-family: "Space Grotesk", sans-serif; font-weight: 500;
+  font-size: clamp(13px, 3.2vw, 18px); letter-spacing: 5px;
+  color: var(--rose-soft); text-transform: uppercase;
+  text-shadow: 0 0 20px rgba(255, 79, 134, 0.35);
+}
+
 .track { position: absolute; left: 30px; right: 90px; bottom: 22px; height: 2px; background: rgba(255,255,255,0.08); border-radius: 2px; }
 .track .fill { height: 100%; width: 0; background: linear-gradient(90deg, var(--mint), var(--rose)); border-radius: 2px; }
 .timer { position: absolute; right: 30px; bottom: 15px; font-size: 10.5px; color: var(--dim); }

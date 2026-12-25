@@ -295,6 +295,26 @@ async function init() {
     results: document.getElementById("results"),
   };
 
+  const bgm = document.getElementById("bgm");
+  function startBgm() {
+    bgm.volume = 0;
+    bgm.play().then(() => {
+      const fade = () => {
+        bgm.volume = Math.min(1, bgm.volume + 0.02);
+        if (bgm.volume < 1) requestAnimationFrame(fade);
+      };
+      requestAnimationFrame(fade);
+    }).catch(() => {});
+  }
+  function fadeOutBgm() {
+    const step = () => {
+      bgm.volume = Math.max(0, bgm.volume - 0.015);
+      if (bgm.volume > 0) requestAnimationFrame(step);
+      else bgm.pause();
+    };
+    requestAnimationFrame(step);
+  }
+
   function enterExplore() {
     if (mode === "explore") return;
     mode = "explore";
@@ -385,14 +405,13 @@ async function init() {
     if (b) { e.preventDefault(); focusLanguage(+b.dataset.i); }
   });
 
-  ui.skip.addEventListener("click", enterExplore);
-  ui.replay.addEventListener("click", replay);
-  ui.overview.addEventListener("click", overview);
-  ui.fs.addEventListener("click", () => (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen()));
+  ui.skip.addEventListener("click", () => { startBgm(); enterExplore(); });
+  ui.replay.addEventListener("click", () => { startBgm(); replay(); });
+  ui.fs.addEventListener("click", () => { startBgm(); (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen()); });
   window.addEventListener("keydown", (e) => {
     if (e.target === ui.q) return;
-    if (e.code === "Space") { e.preventDefault(); replay(); }
-    else if (e.key === "f" || e.key === "F") ui.fs.click();
+    if (e.code === "Space") { e.preventDefault(); startBgm(); replay(); }
+    else if (e.key === "f" || e.key === "F") { startBgm(); ui.fs.click(); }
     else if (e.key === "Escape") overview();
     else if (e.key === "/" || (mode === "explore" && e.key.length === 1 && /\p{L}/u.test(e.key))) {
       if (mode !== "explore") enterExplore();
@@ -400,6 +419,12 @@ async function init() {
       if (e.key === "/") e.preventDefault();
     }
   });
+  document.body.addEventListener("click", startBgm);
+
+  let bgmFaded = false;
+
+  // start music at the very first second (attempt autoplay; interaction also starts it)
+  startBgm();
 
   // ---- frame loop
   let prev = performance.now();

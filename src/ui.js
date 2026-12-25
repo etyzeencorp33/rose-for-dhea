@@ -28,6 +28,7 @@ export function buildLog(spots, spotStart, spotDur, finalAt) {
   });
   L.push([finalAt, `<span class="ok">✓</span> 22,186 phrases · 117 languages · 1 rose`]);
   L.push([finalAt + 0.9, `<span class="k">love</span>  no translation needed`]);
+  L.push([finalAt + 1.7, `<span class="k">for</span>  Dhea · selalu`]);
   LOG = L.sort((a, b) => a[0] - b[0]);
 }
 
